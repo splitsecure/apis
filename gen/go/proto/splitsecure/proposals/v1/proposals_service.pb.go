@@ -24,11 +24,11 @@ var File_splitsecure_proposals_v1_proposals_service_proto protoreflect.FileDescr
 
 const file_splitsecure_proposals_v1_proposals_service_proto_rawDesc = "" +
 	"\n" +
-	"0splitsecure/proposals/v1/proposals_service.proto\x12\x18splitsecure.proposals.v1\x1a3splitsecure/proposals/v1/get_proposal_request.proto\x1a4splitsecure/proposals/v1/get_proposal_response.proto\x1a+splitsecure/proposals/v1/poll_request.proto\x1a,splitsecure/proposals/v1/poll_response.proto\x1a,splitsecure/proposals/v1/watch_request.proto\x1a-splitsecure/proposals/v1/watch_response.proto2\xb1\x02\n" +
+	"0splitsecure/proposals/v1/proposals_service.proto\x12\x18splitsecure.proposals.v1\x1a3splitsecure/proposals/v1/get_proposal_request.proto\x1a4splitsecure/proposals/v1/get_proposal_response.proto\x1a+splitsecure/proposals/v1/poll_request.proto\x1a,splitsecure/proposals/v1/poll_response.proto\x1a,splitsecure/proposals/v1/watch_request.proto\x1a-splitsecure/proposals/v1/watch_response.proto2\xb6\x02\n" +
 	"\x10ProposalsService\x12Z\n" +
 	"\x05Watch\x12&.splitsecure.proposals.v1.WatchRequest\x1a'.splitsecure.proposals.v1.WatchResponse0\x01\x12U\n" +
-	"\x04Poll\x12%.splitsecure.proposals.v1.PollRequest\x1a&.splitsecure.proposals.v1.PollResponse\x12j\n" +
-	"\vGetProposal\x12,.splitsecure.proposals.v1.GetProposalRequest\x1a-.splitsecure.proposals.v1.GetProposalResponseB\x86\x02\n" +
+	"\x04Poll\x12%.splitsecure.proposals.v1.PollRequest\x1a&.splitsecure.proposals.v1.PollResponse\x12o\n" +
+	"\vGetProposal\x12,.splitsecure.proposals.v1.GetProposalRequest\x1a-.splitsecure.proposals.v1.GetProposalResponse\"\x03\x90\x02\x02B\x86\x02\n" +
 	"\x1ccom.splitsecure.proposals.v1B\x15ProposalsServiceProtoP\x01ZMgithub.com/splitsecure/apis/gen/go/proto/splitsecure/proposals/v1;proposalsv1\xa2\x02\x03SPX\xaa\x02\x18Splitsecure.Proposals.V1\xca\x02\x18Splitsecure\\Proposals\\V1\xe2\x02$Splitsecure\\Proposals\\V1\\GPBMetadata\xea\x02\x1aSplitsecure::Proposals::V1b\x06proto3"
 
 var file_splitsecure_proposals_v1_proposals_service_proto_goTypes = []any{

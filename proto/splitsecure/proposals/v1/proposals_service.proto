@@ -18,5 +18,7 @@ service ProposalsService {
   rpc Poll(PollRequest) returns (PollResponse);
 
   // GetProposal retrieves proposal metadata by proposal ID.
-  rpc GetProposal(GetProposalRequest) returns (GetProposalResponse);
+  rpc GetProposal(GetProposalRequest) returns (GetProposalResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 }

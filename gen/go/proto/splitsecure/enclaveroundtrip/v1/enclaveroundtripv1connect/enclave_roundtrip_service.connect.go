@@ -101,6 +101,7 @@ func NewEnclaveRoundtripServiceClient(httpClient connect.HTTPClient, baseURL str
 			httpClient,
 			baseURL+EnclaveRoundtripServiceGetProposalForRequestProcedure,
 			connect.WithSchema(enclaveRoundtripServiceMethods.ByName("GetProposalForRequest")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 	}
@@ -184,6 +185,7 @@ func NewEnclaveRoundtripServiceHandler(svc EnclaveRoundtripServiceHandler, opts 
 		EnclaveRoundtripServiceGetProposalForRequestProcedure,
 		svc.GetProposalForRequest,
 		connect.WithSchema(enclaveRoundtripServiceMethods.ByName("GetProposalForRequest")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	return "/splitsecure.enclaveroundtrip.v1.EnclaveRoundtripService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

@@ -34,27 +34,45 @@ import "splitsecure/vaultbrowse/v1/set_node_starred.proto";
 // short time after PlatformData.sealed_at. People and workloads use session
 // tokens in request headers and leave envelope unset.
 service VaultBrowseService {
-  rpc DescribeVault(DescribeVaultRequest) returns (DescribeVaultResponse);
+  rpc DescribeVault(DescribeVaultRequest) returns (DescribeVaultResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 
-  rpc ListNodes(ListNodesRequest) returns (ListNodesResponse);
+  rpc ListNodes(ListNodesRequest) returns (ListNodesResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 
-  rpc GetNode(GetNodeRequest) returns (GetNodeResponse);
+  rpc GetNode(GetNodeRequest) returns (GetNodeResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 
-  rpc GetRecord(GetRecordRequest) returns (GetRecordResponse);
+  rpc GetRecord(GetRecordRequest) returns (GetRecordResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 
-  rpc ListSharedWithMe(ListSharedWithMeRequest) returns (ListSharedWithMeResponse);
+  rpc ListSharedWithMe(ListSharedWithMeRequest) returns (ListSharedWithMeResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 
-  rpc SetNodeStarred(SetNodeStarredRequest) returns (SetNodeStarredResponse);
-  rpc ListStarredNodes(ListStarredNodesRequest) returns (ListStarredNodesResponse);
+  rpc SetNodeStarred(SetNodeStarredRequest) returns (SetNodeStarredResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+  rpc ListStarredNodes(ListStarredNodesRequest) returns (ListStarredNodesResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 
   rpc CreateFolder(CreateFolderRequest) returns (CreateFolderResponse);
-  rpc MoveNode(MoveNodeRequest) returns (MoveNodeResponse);
+  rpc MoveNode(MoveNodeRequest) returns (MoveNodeResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
   rpc RenameNode(RenameNodeRequest) returns (RenameNodeResponse);
   rpc DeleteFolder(DeleteFolderRequest) returns (DeleteFolderResponse);
 
   rpc PutGrants(PutGrantsRequest) returns (PutGrantsResponse);
   rpc DeleteGrant(DeleteGrantRequest) returns (DeleteGrantResponse);
-  rpc ListGrants(ListGrantsRequest) returns (ListGrantsResponse);
+  rpc ListGrants(ListGrantsRequest) returns (ListGrantsResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 
   rpc SetDefaultFolder(SetDefaultFolderRequest) returns (SetDefaultFolderResponse);
 }

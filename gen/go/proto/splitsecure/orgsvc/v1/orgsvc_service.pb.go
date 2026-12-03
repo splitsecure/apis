@@ -24,26 +24,26 @@ var File_splitsecure_orgsvc_v1_orgsvc_service_proto protoreflect.FileDescriptor
 
 const file_splitsecure_orgsvc_v1_orgsvc_service_proto_rawDesc = "" +
 	"\n" +
-	"*splitsecure/orgsvc/v1/orgsvc_service.proto\x12\x15splitsecure.orgsvc.v1\x1a-splitsecure/orgsvc/v1/add_group_members.proto\x1a(splitsecure/orgsvc/v1/create_group.proto\x1a(splitsecure/orgsvc/v1/delete_grant.proto\x1a(splitsecure/orgsvc/v1/delete_group.proto\x1a%splitsecure/orgsvc/v1/get_grant.proto\x1a%splitsecure/orgsvc/v1/get_group.proto\x1a0splitsecure/orgsvc/v1/get_members_by_email.proto\x1a,splitsecure/orgsvc/v1/get_organization.proto\x1a0splitsecure/orgsvc/v1/get_service_accounts.proto\x1a3splitsecure/orgsvc/v1/list_grants_by_resource.proto\x1a.splitsecure/orgsvc/v1/list_group_members.proto\x1a'splitsecure/orgsvc/v1/list_groups.proto\x1a(splitsecure/orgsvc/v1/list_members.proto\x1a%splitsecure/orgsvc/v1/put_grant.proto\x1a/splitsecure/orgsvc/v1/remove_group_member.proto\x1a(splitsecure/orgsvc/v1/update_group.proto2\xc9\r\n" +
+	"*splitsecure/orgsvc/v1/orgsvc_service.proto\x12\x15splitsecure.orgsvc.v1\x1a-splitsecure/orgsvc/v1/add_group_members.proto\x1a(splitsecure/orgsvc/v1/create_group.proto\x1a(splitsecure/orgsvc/v1/delete_grant.proto\x1a(splitsecure/orgsvc/v1/delete_group.proto\x1a%splitsecure/orgsvc/v1/get_grant.proto\x1a%splitsecure/orgsvc/v1/get_group.proto\x1a0splitsecure/orgsvc/v1/get_members_by_email.proto\x1a,splitsecure/orgsvc/v1/get_organization.proto\x1a0splitsecure/orgsvc/v1/get_service_accounts.proto\x1a3splitsecure/orgsvc/v1/list_grants_by_resource.proto\x1a.splitsecure/orgsvc/v1/list_group_members.proto\x1a'splitsecure/orgsvc/v1/list_groups.proto\x1a(splitsecure/orgsvc/v1/list_members.proto\x1a%splitsecure/orgsvc/v1/put_grant.proto\x1a/splitsecure/orgsvc/v1/remove_group_member.proto\x1a(splitsecure/orgsvc/v1/update_group.proto2\xf7\r\n" +
 	"\n" +
-	"OrgService\x12p\n" +
-	"\x0fGetOrganization\x12-.splitsecure.orgsvc.v1.GetOrganizationRequest\x1a..splitsecure.orgsvc.v1.GetOrganizationResponse\x12d\n" +
-	"\vListMembers\x12).splitsecure.orgsvc.v1.ListMembersRequest\x1a*.splitsecure.orgsvc.v1.ListMembersResponse\x12y\n" +
-	"\x12GetServiceAccounts\x120.splitsecure.orgsvc.v1.GetServiceAccountsRequest\x1a1.splitsecure.orgsvc.v1.GetServiceAccountsResponse\x12v\n" +
-	"\x11GetMembersByEmail\x12/.splitsecure.orgsvc.v1.GetMembersByEmailRequest\x1a0.splitsecure.orgsvc.v1.GetMembersByEmailResponse\x12d\n" +
-	"\vCreateGroup\x12).splitsecure.orgsvc.v1.CreateGroupRequest\x1a*.splitsecure.orgsvc.v1.CreateGroupResponse\x12[\n" +
-	"\bGetGroup\x12&.splitsecure.orgsvc.v1.GetGroupRequest\x1a'.splitsecure.orgsvc.v1.GetGroupResponse\x12a\n" +
+	"OrgService\x12u\n" +
+	"\x0fGetOrganization\x12-.splitsecure.orgsvc.v1.GetOrganizationRequest\x1a..splitsecure.orgsvc.v1.GetOrganizationResponse\"\x03\x90\x02\x02\x12i\n" +
+	"\vListMembers\x12).splitsecure.orgsvc.v1.ListMembersRequest\x1a*.splitsecure.orgsvc.v1.ListMembersResponse\"\x03\x90\x02\x02\x12~\n" +
+	"\x12GetServiceAccounts\x120.splitsecure.orgsvc.v1.GetServiceAccountsRequest\x1a1.splitsecure.orgsvc.v1.GetServiceAccountsResponse\"\x03\x90\x02\x02\x12{\n" +
+	"\x11GetMembersByEmail\x12/.splitsecure.orgsvc.v1.GetMembersByEmailRequest\x1a0.splitsecure.orgsvc.v1.GetMembersByEmailResponse\"\x03\x90\x02\x02\x12d\n" +
+	"\vCreateGroup\x12).splitsecure.orgsvc.v1.CreateGroupRequest\x1a*.splitsecure.orgsvc.v1.CreateGroupResponse\x12`\n" +
+	"\bGetGroup\x12&.splitsecure.orgsvc.v1.GetGroupRequest\x1a'.splitsecure.orgsvc.v1.GetGroupResponse\"\x03\x90\x02\x02\x12f\n" +
 	"\n" +
-	"ListGroups\x12(.splitsecure.orgsvc.v1.ListGroupsRequest\x1a).splitsecure.orgsvc.v1.ListGroupsResponse\x12d\n" +
+	"ListGroups\x12(.splitsecure.orgsvc.v1.ListGroupsRequest\x1a).splitsecure.orgsvc.v1.ListGroupsResponse\"\x03\x90\x02\x02\x12d\n" +
 	"\vUpdateGroup\x12).splitsecure.orgsvc.v1.UpdateGroupRequest\x1a*.splitsecure.orgsvc.v1.UpdateGroupResponse\x12d\n" +
 	"\vDeleteGroup\x12).splitsecure.orgsvc.v1.DeleteGroupRequest\x1a*.splitsecure.orgsvc.v1.DeleteGroupResponse\x12p\n" +
 	"\x0fAddGroupMembers\x12-.splitsecure.orgsvc.v1.AddGroupMembersRequest\x1a..splitsecure.orgsvc.v1.AddGroupMembersResponse\x12v\n" +
-	"\x11RemoveGroupMember\x12/.splitsecure.orgsvc.v1.RemoveGroupMemberRequest\x1a0.splitsecure.orgsvc.v1.RemoveGroupMemberResponse\x12s\n" +
-	"\x10ListGroupMembers\x12..splitsecure.orgsvc.v1.ListGroupMembersRequest\x1a/.splitsecure.orgsvc.v1.ListGroupMembersResponse\x12[\n" +
-	"\bPutGrant\x12&.splitsecure.orgsvc.v1.PutGrantRequest\x1a'.splitsecure.orgsvc.v1.PutGrantResponse\x12[\n" +
-	"\bGetGrant\x12&.splitsecure.orgsvc.v1.GetGrantRequest\x1a'.splitsecure.orgsvc.v1.GetGrantResponse\x12d\n" +
-	"\vDeleteGrant\x12).splitsecure.orgsvc.v1.DeleteGrantRequest\x1a*.splitsecure.orgsvc.v1.DeleteGrantResponse\x12\x7f\n" +
-	"\x14ListGrantsByResource\x122.splitsecure.orgsvc.v1.ListGrantsByResourceRequest\x1a3.splitsecure.orgsvc.v1.ListGrantsByResourceResponseB\xee\x01\n" +
+	"\x11RemoveGroupMember\x12/.splitsecure.orgsvc.v1.RemoveGroupMemberRequest\x1a0.splitsecure.orgsvc.v1.RemoveGroupMemberResponse\x12x\n" +
+	"\x10ListGroupMembers\x12..splitsecure.orgsvc.v1.ListGroupMembersRequest\x1a/.splitsecure.orgsvc.v1.ListGroupMembersResponse\"\x03\x90\x02\x02\x12[\n" +
+	"\bPutGrant\x12&.splitsecure.orgsvc.v1.PutGrantRequest\x1a'.splitsecure.orgsvc.v1.PutGrantResponse\x12`\n" +
+	"\bGetGrant\x12&.splitsecure.orgsvc.v1.GetGrantRequest\x1a'.splitsecure.orgsvc.v1.GetGrantResponse\"\x03\x90\x02\x02\x12d\n" +
+	"\vDeleteGrant\x12).splitsecure.orgsvc.v1.DeleteGrantRequest\x1a*.splitsecure.orgsvc.v1.DeleteGrantResponse\x12\x84\x01\n" +
+	"\x14ListGrantsByResource\x122.splitsecure.orgsvc.v1.ListGrantsByResourceRequest\x1a3.splitsecure.orgsvc.v1.ListGrantsByResourceResponse\"\x03\x90\x02\x02B\xee\x01\n" +
 	"\x19com.splitsecure.orgsvc.v1B\x12OrgsvcServiceProtoP\x01ZGgithub.com/splitsecure/apis/gen/go/proto/splitsecure/orgsvc/v1;orgsvcv1\xa2\x02\x03SOX\xaa\x02\x15Splitsecure.Orgsvc.V1\xca\x02\x15Splitsecure\\Orgsvc\\V1\xe2\x02!Splitsecure\\Orgsvc\\V1\\GPBMetadata\xea\x02\x17Splitsecure::Orgsvc::V1b\x06proto3"
 
 var file_splitsecure_orgsvc_v1_orgsvc_service_proto_goTypes = []any{

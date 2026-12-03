@@ -68,18 +68,21 @@ func NewVaultCatalogServiceClient(httpClient connect.HTTPClient, baseURL string,
 			httpClient,
 			baseURL+VaultCatalogServiceListVaultsProcedure,
 			connect.WithSchema(vaultCatalogServiceMethods.ByName("ListVaults")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 		listSharedWithMe: connect.NewClient[v1.ListSharedWithMeRequest, v1.ListSharedWithMeResponse](
 			httpClient,
 			baseURL+VaultCatalogServiceListSharedWithMeProcedure,
 			connect.WithSchema(vaultCatalogServiceMethods.ByName("ListSharedWithMe")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 		listStarredNodes: connect.NewClient[v1.ListStarredNodesRequest, v1.ListStarredNodesResponse](
 			httpClient,
 			baseURL+VaultCatalogServiceListStarredNodesProcedure,
 			connect.WithSchema(vaultCatalogServiceMethods.ByName("ListStarredNodes")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 	}
@@ -126,18 +129,21 @@ func NewVaultCatalogServiceHandler(svc VaultCatalogServiceHandler, opts ...conne
 		VaultCatalogServiceListVaultsProcedure,
 		svc.ListVaults,
 		connect.WithSchema(vaultCatalogServiceMethods.ByName("ListVaults")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	vaultCatalogServiceListSharedWithMeHandler := connect.NewUnaryHandler(
 		VaultCatalogServiceListSharedWithMeProcedure,
 		svc.ListSharedWithMe,
 		connect.WithSchema(vaultCatalogServiceMethods.ByName("ListSharedWithMe")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	vaultCatalogServiceListStarredNodesHandler := connect.NewUnaryHandler(
 		VaultCatalogServiceListStarredNodesProcedure,
 		svc.ListStarredNodes,
 		connect.WithSchema(vaultCatalogServiceMethods.ByName("ListStarredNodes")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	return "/splitsecure.vaultcatalog.v1.VaultCatalogService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

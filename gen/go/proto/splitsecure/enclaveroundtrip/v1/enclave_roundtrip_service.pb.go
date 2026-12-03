@@ -24,12 +24,12 @@ var File_splitsecure_enclaveroundtrip_v1_enclave_roundtrip_service_proto protore
 
 const file_splitsecure_enclaveroundtrip_v1_enclave_roundtrip_service_proto_rawDesc = "" +
 	"\n" +
-	"?splitsecure/enclaveroundtrip/v1/enclave_roundtrip_service.proto\x12\x1fsplitsecure.enclaveroundtrip.v1\x1aFsplitsecure/enclaveroundtrip/v1/get_proposal_for_request_request.proto\x1aGsplitsecure/enclaveroundtrip/v1/get_proposal_for_request_response.proto\x1a2splitsecure/enclaveroundtrip/v1/poll_request.proto\x1a3splitsecure/enclaveroundtrip/v1/poll_response.proto\x1a2splitsecure/enclaveroundtrip/v1/send_request.proto\x1a3splitsecure/enclaveroundtrip/v1/send_response.proto\x1a3splitsecure/enclaveroundtrip/v1/watch_request.proto\x1a4splitsecure/enclaveroundtrip/v1/watch_response.proto2\xe6\x03\n" +
+	"?splitsecure/enclaveroundtrip/v1/enclave_roundtrip_service.proto\x12\x1fsplitsecure.enclaveroundtrip.v1\x1aFsplitsecure/enclaveroundtrip/v1/get_proposal_for_request_request.proto\x1aGsplitsecure/enclaveroundtrip/v1/get_proposal_for_request_response.proto\x1a2splitsecure/enclaveroundtrip/v1/poll_request.proto\x1a3splitsecure/enclaveroundtrip/v1/poll_response.proto\x1a2splitsecure/enclaveroundtrip/v1/send_request.proto\x1a3splitsecure/enclaveroundtrip/v1/send_response.proto\x1a3splitsecure/enclaveroundtrip/v1/watch_request.proto\x1a4splitsecure/enclaveroundtrip/v1/watch_response.proto2\xeb\x03\n" +
 	"\x17EnclaveRoundtripService\x12c\n" +
 	"\x04Send\x12,.splitsecure.enclaveroundtrip.v1.SendRequest\x1a-.splitsecure.enclaveroundtrip.v1.SendResponse\x12h\n" +
 	"\x05Watch\x12-.splitsecure.enclaveroundtrip.v1.WatchRequest\x1a..splitsecure.enclaveroundtrip.v1.WatchResponse0\x01\x12c\n" +
-	"\x04Poll\x12,.splitsecure.enclaveroundtrip.v1.PollRequest\x1a-.splitsecure.enclaveroundtrip.v1.PollResponse\x12\x96\x01\n" +
-	"\x15GetProposalForRequest\x12=.splitsecure.enclaveroundtrip.v1.GetProposalForRequestRequest\x1a>.splitsecure.enclaveroundtrip.v1.GetProposalForRequestResponseB\xbe\x02\n" +
+	"\x04Poll\x12,.splitsecure.enclaveroundtrip.v1.PollRequest\x1a-.splitsecure.enclaveroundtrip.v1.PollResponse\x12\x9b\x01\n" +
+	"\x15GetProposalForRequest\x12=.splitsecure.enclaveroundtrip.v1.GetProposalForRequestRequest\x1a>.splitsecure.enclaveroundtrip.v1.GetProposalForRequestResponse\"\x03\x90\x02\x02B\xbe\x02\n" +
 	"#com.splitsecure.enclaveroundtrip.v1B\x1cEnclaveRoundtripServiceProtoP\x01Z[github.com/splitsecure/apis/gen/go/proto/splitsecure/enclaveroundtrip/v1;enclaveroundtripv1\xa2\x02\x03SEX\xaa\x02\x1fSplitsecure.Enclaveroundtrip.V1\xca\x02\x1fSplitsecure\\Enclaveroundtrip\\V1\xe2\x02+Splitsecure\\Enclaveroundtrip\\V1\\GPBMetadata\xea\x02!Splitsecure::Enclaveroundtrip::V1b\x06proto3"
 
 var file_splitsecure_enclaveroundtrip_v1_enclave_roundtrip_service_proto_goTypes = []any{

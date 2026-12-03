@@ -24,24 +24,24 @@ var File_splitsecure_vaultbrowse_v1_vaultbrowse_service_proto protoreflect.FileD
 
 const file_splitsecure_vaultbrowse_v1_vaultbrowse_service_proto_rawDesc = "" +
 	"\n" +
-	"4splitsecure/vaultbrowse/v1/vaultbrowse_service.proto\x12\x1asplitsecure.vaultbrowse.v1\x1a.splitsecure/vaultbrowse/v1/create_folder.proto\x1a.splitsecure/vaultbrowse/v1/delete_folder.proto\x1a-splitsecure/vaultbrowse/v1/delete_grant.proto\x1a/splitsecure/vaultbrowse/v1/describe_vault.proto\x1a)splitsecure/vaultbrowse/v1/get_node.proto\x1a+splitsecure/vaultbrowse/v1/get_record.proto\x1a,splitsecure/vaultbrowse/v1/list_grants.proto\x1a+splitsecure/vaultbrowse/v1/list_nodes.proto\x1a4splitsecure/vaultbrowse/v1/list_shared_with_me.proto\x1a3splitsecure/vaultbrowse/v1/list_starred_nodes.proto\x1a*splitsecure/vaultbrowse/v1/move_node.proto\x1a+splitsecure/vaultbrowse/v1/put_grants.proto\x1a,splitsecure/vaultbrowse/v1/rename_node.proto\x1a3splitsecure/vaultbrowse/v1/set_default_folder.proto\x1a1splitsecure/vaultbrowse/v1/set_node_starred.proto2\xb9\r\n" +
-	"\x12VaultBrowseService\x12t\n" +
-	"\rDescribeVault\x120.splitsecure.vaultbrowse.v1.DescribeVaultRequest\x1a1.splitsecure.vaultbrowse.v1.DescribeVaultResponse\x12h\n" +
-	"\tListNodes\x12,.splitsecure.vaultbrowse.v1.ListNodesRequest\x1a-.splitsecure.vaultbrowse.v1.ListNodesResponse\x12b\n" +
-	"\aGetNode\x12*.splitsecure.vaultbrowse.v1.GetNodeRequest\x1a+.splitsecure.vaultbrowse.v1.GetNodeResponse\x12h\n" +
-	"\tGetRecord\x12,.splitsecure.vaultbrowse.v1.GetRecordRequest\x1a-.splitsecure.vaultbrowse.v1.GetRecordResponse\x12}\n" +
-	"\x10ListSharedWithMe\x123.splitsecure.vaultbrowse.v1.ListSharedWithMeRequest\x1a4.splitsecure.vaultbrowse.v1.ListSharedWithMeResponse\x12w\n" +
-	"\x0eSetNodeStarred\x121.splitsecure.vaultbrowse.v1.SetNodeStarredRequest\x1a2.splitsecure.vaultbrowse.v1.SetNodeStarredResponse\x12}\n" +
-	"\x10ListStarredNodes\x123.splitsecure.vaultbrowse.v1.ListStarredNodesRequest\x1a4.splitsecure.vaultbrowse.v1.ListStarredNodesResponse\x12q\n" +
-	"\fCreateFolder\x12/.splitsecure.vaultbrowse.v1.CreateFolderRequest\x1a0.splitsecure.vaultbrowse.v1.CreateFolderResponse\x12e\n" +
-	"\bMoveNode\x12+.splitsecure.vaultbrowse.v1.MoveNodeRequest\x1a,.splitsecure.vaultbrowse.v1.MoveNodeResponse\x12k\n" +
+	"4splitsecure/vaultbrowse/v1/vaultbrowse_service.proto\x12\x1asplitsecure.vaultbrowse.v1\x1a.splitsecure/vaultbrowse/v1/create_folder.proto\x1a.splitsecure/vaultbrowse/v1/delete_folder.proto\x1a-splitsecure/vaultbrowse/v1/delete_grant.proto\x1a/splitsecure/vaultbrowse/v1/describe_vault.proto\x1a)splitsecure/vaultbrowse/v1/get_node.proto\x1a+splitsecure/vaultbrowse/v1/get_record.proto\x1a,splitsecure/vaultbrowse/v1/list_grants.proto\x1a+splitsecure/vaultbrowse/v1/list_nodes.proto\x1a4splitsecure/vaultbrowse/v1/list_shared_with_me.proto\x1a3splitsecure/vaultbrowse/v1/list_starred_nodes.proto\x1a*splitsecure/vaultbrowse/v1/move_node.proto\x1a+splitsecure/vaultbrowse/v1/put_grants.proto\x1a,splitsecure/vaultbrowse/v1/rename_node.proto\x1a3splitsecure/vaultbrowse/v1/set_default_folder.proto\x1a1splitsecure/vaultbrowse/v1/set_node_starred.proto2\xe8\r\n" +
+	"\x12VaultBrowseService\x12y\n" +
+	"\rDescribeVault\x120.splitsecure.vaultbrowse.v1.DescribeVaultRequest\x1a1.splitsecure.vaultbrowse.v1.DescribeVaultResponse\"\x03\x90\x02\x02\x12m\n" +
+	"\tListNodes\x12,.splitsecure.vaultbrowse.v1.ListNodesRequest\x1a-.splitsecure.vaultbrowse.v1.ListNodesResponse\"\x03\x90\x02\x02\x12g\n" +
+	"\aGetNode\x12*.splitsecure.vaultbrowse.v1.GetNodeRequest\x1a+.splitsecure.vaultbrowse.v1.GetNodeResponse\"\x03\x90\x02\x02\x12m\n" +
+	"\tGetRecord\x12,.splitsecure.vaultbrowse.v1.GetRecordRequest\x1a-.splitsecure.vaultbrowse.v1.GetRecordResponse\"\x03\x90\x02\x02\x12\x82\x01\n" +
+	"\x10ListSharedWithMe\x123.splitsecure.vaultbrowse.v1.ListSharedWithMeRequest\x1a4.splitsecure.vaultbrowse.v1.ListSharedWithMeResponse\"\x03\x90\x02\x02\x12|\n" +
+	"\x0eSetNodeStarred\x121.splitsecure.vaultbrowse.v1.SetNodeStarredRequest\x1a2.splitsecure.vaultbrowse.v1.SetNodeStarredResponse\"\x03\x90\x02\x02\x12\x82\x01\n" +
+	"\x10ListStarredNodes\x123.splitsecure.vaultbrowse.v1.ListStarredNodesRequest\x1a4.splitsecure.vaultbrowse.v1.ListStarredNodesResponse\"\x03\x90\x02\x02\x12q\n" +
+	"\fCreateFolder\x12/.splitsecure.vaultbrowse.v1.CreateFolderRequest\x1a0.splitsecure.vaultbrowse.v1.CreateFolderResponse\x12j\n" +
+	"\bMoveNode\x12+.splitsecure.vaultbrowse.v1.MoveNodeRequest\x1a,.splitsecure.vaultbrowse.v1.MoveNodeResponse\"\x03\x90\x02\x02\x12k\n" +
 	"\n" +
 	"RenameNode\x12-.splitsecure.vaultbrowse.v1.RenameNodeRequest\x1a..splitsecure.vaultbrowse.v1.RenameNodeResponse\x12q\n" +
 	"\fDeleteFolder\x12/.splitsecure.vaultbrowse.v1.DeleteFolderRequest\x1a0.splitsecure.vaultbrowse.v1.DeleteFolderResponse\x12h\n" +
 	"\tPutGrants\x12,.splitsecure.vaultbrowse.v1.PutGrantsRequest\x1a-.splitsecure.vaultbrowse.v1.PutGrantsResponse\x12n\n" +
-	"\vDeleteGrant\x12..splitsecure.vaultbrowse.v1.DeleteGrantRequest\x1a/.splitsecure.vaultbrowse.v1.DeleteGrantResponse\x12k\n" +
+	"\vDeleteGrant\x12..splitsecure.vaultbrowse.v1.DeleteGrantRequest\x1a/.splitsecure.vaultbrowse.v1.DeleteGrantResponse\x12p\n" +
 	"\n" +
-	"ListGrants\x12-.splitsecure.vaultbrowse.v1.ListGrantsRequest\x1a..splitsecure.vaultbrowse.v1.ListGrantsResponse\x12}\n" +
+	"ListGrants\x12-.splitsecure.vaultbrowse.v1.ListGrantsRequest\x1a..splitsecure.vaultbrowse.v1.ListGrantsResponse\"\x03\x90\x02\x02\x12}\n" +
 	"\x10SetDefaultFolder\x123.splitsecure.vaultbrowse.v1.SetDefaultFolderRequest\x1a4.splitsecure.vaultbrowse.v1.SetDefaultFolderResponseB\x96\x02\n" +
 	"\x1ecom.splitsecure.vaultbrowse.v1B\x17VaultbrowseServiceProtoP\x01ZQgithub.com/splitsecure/apis/gen/go/proto/splitsecure/vaultbrowse/v1;vaultbrowsev1\xa2\x02\x03SVX\xaa\x02\x1aSplitsecure.Vaultbrowse.V1\xca\x02\x1aSplitsecure\\Vaultbrowse\\V1\xe2\x02&Splitsecure\\Vaultbrowse\\V1\\GPBMetadata\xea\x02\x1cSplitsecure::Vaultbrowse::V1b\x06proto3"
 
