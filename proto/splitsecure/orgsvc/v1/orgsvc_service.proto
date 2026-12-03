@@ -25,12 +25,20 @@ import "splitsecure/orgsvc/v1/update_group.proto";
 // membership in the target org.
 service OrgService {
   // Directory reads. Any org member may call these.
-  rpc GetOrganization(GetOrganizationRequest) returns (GetOrganizationResponse);
-  rpc ListMembers(ListMembersRequest) returns (ListMembersResponse);
-  rpc GetServiceAccounts(GetServiceAccountsRequest) returns (GetServiceAccountsResponse);
+  rpc GetOrganization(GetOrganizationRequest) returns (GetOrganizationResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+  rpc ListMembers(ListMembersRequest) returns (ListMembersResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+  rpc GetServiceAccounts(GetServiceAccountsRequest) returns (GetServiceAccountsResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
   // Resolve emails to Member records (users and service accounts) so callers
   // reference principals by the console email instead of a raw s2r.
-  rpc GetMembersByEmail(GetMembersByEmailRequest) returns (GetMembersByEmailResponse);
+  rpc GetMembersByEmail(GetMembersByEmailRequest) returns (GetMembersByEmailResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 
   // Groups. Reads are open to any org member. ListGroups omits system
   // groups; the org's "Everyone" group is exposed as
@@ -39,20 +47,30 @@ service OrgService {
   // owner or admin role and are rejected for SCIM- and system-managed
   // groups.
   rpc CreateGroup(CreateGroupRequest) returns (CreateGroupResponse);
-  rpc GetGroup(GetGroupRequest) returns (GetGroupResponse);
-  rpc ListGroups(ListGroupsRequest) returns (ListGroupsResponse);
+  rpc GetGroup(GetGroupRequest) returns (GetGroupResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
+  rpc ListGroups(ListGroupsRequest) returns (ListGroupsResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
   rpc UpdateGroup(UpdateGroupRequest) returns (UpdateGroupResponse);
   rpc DeleteGroup(DeleteGroupRequest) returns (DeleteGroupResponse);
   rpc AddGroupMembers(AddGroupMembersRequest) returns (AddGroupMembersResponse);
   rpc RemoveGroupMember(RemoveGroupMemberRequest) returns (RemoveGroupMemberResponse);
-  rpc ListGroupMembers(ListGroupMembersRequest) returns (ListGroupMembersResponse);
+  rpc ListGroupMembers(ListGroupMembersRequest) returns (ListGroupMembersResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 
   // Per-resource grants: (resource, grantee) -> tier, where the grantee
   // is a user, service account, or group S2R. PutGrant is an upsert.
   // Mutations require the caller to hold the edit tier on the resource
   // (org owners and admins hold it implicitly).
   rpc PutGrant(PutGrantRequest) returns (PutGrantResponse);
-  rpc GetGrant(GetGrantRequest) returns (GetGrantResponse);
+  rpc GetGrant(GetGrantRequest) returns (GetGrantResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
   rpc DeleteGrant(DeleteGrantRequest) returns (DeleteGrantResponse);
-  rpc ListGrantsByResource(ListGrantsByResourceRequest) returns (ListGrantsByResourceResponse);
+  rpc ListGrantsByResource(ListGrantsByResourceRequest) returns (ListGrantsByResourceResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 }

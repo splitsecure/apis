@@ -116,42 +116,49 @@ func NewVaultBrowseServiceClient(httpClient connect.HTTPClient, baseURL string, 
 			httpClient,
 			baseURL+VaultBrowseServiceDescribeVaultProcedure,
 			connect.WithSchema(vaultBrowseServiceMethods.ByName("DescribeVault")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 		listNodes: connect.NewClient[v1.ListNodesRequest, v1.ListNodesResponse](
 			httpClient,
 			baseURL+VaultBrowseServiceListNodesProcedure,
 			connect.WithSchema(vaultBrowseServiceMethods.ByName("ListNodes")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 		getNode: connect.NewClient[v1.GetNodeRequest, v1.GetNodeResponse](
 			httpClient,
 			baseURL+VaultBrowseServiceGetNodeProcedure,
 			connect.WithSchema(vaultBrowseServiceMethods.ByName("GetNode")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 		getRecord: connect.NewClient[v1.GetRecordRequest, v1.GetRecordResponse](
 			httpClient,
 			baseURL+VaultBrowseServiceGetRecordProcedure,
 			connect.WithSchema(vaultBrowseServiceMethods.ByName("GetRecord")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 		listSharedWithMe: connect.NewClient[v1.ListSharedWithMeRequest, v1.ListSharedWithMeResponse](
 			httpClient,
 			baseURL+VaultBrowseServiceListSharedWithMeProcedure,
 			connect.WithSchema(vaultBrowseServiceMethods.ByName("ListSharedWithMe")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 		setNodeStarred: connect.NewClient[v1.SetNodeStarredRequest, v1.SetNodeStarredResponse](
 			httpClient,
 			baseURL+VaultBrowseServiceSetNodeStarredProcedure,
 			connect.WithSchema(vaultBrowseServiceMethods.ByName("SetNodeStarred")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 		listStarredNodes: connect.NewClient[v1.ListStarredNodesRequest, v1.ListStarredNodesResponse](
 			httpClient,
 			baseURL+VaultBrowseServiceListStarredNodesProcedure,
 			connect.WithSchema(vaultBrowseServiceMethods.ByName("ListStarredNodes")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 		createFolder: connect.NewClient[v1.CreateFolderRequest, v1.CreateFolderResponse](
@@ -164,6 +171,7 @@ func NewVaultBrowseServiceClient(httpClient connect.HTTPClient, baseURL string, 
 			httpClient,
 			baseURL+VaultBrowseServiceMoveNodeProcedure,
 			connect.WithSchema(vaultBrowseServiceMethods.ByName("MoveNode")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 		renameNode: connect.NewClient[v1.RenameNodeRequest, v1.RenameNodeResponse](
@@ -194,6 +202,7 @@ func NewVaultBrowseServiceClient(httpClient connect.HTTPClient, baseURL string, 
 			httpClient,
 			baseURL+VaultBrowseServiceListGrantsProcedure,
 			connect.WithSchema(vaultBrowseServiceMethods.ByName("ListGrants")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 		setDefaultFolder: connect.NewClient[v1.SetDefaultFolderRequest, v1.SetDefaultFolderResponse](
@@ -330,42 +339,49 @@ func NewVaultBrowseServiceHandler(svc VaultBrowseServiceHandler, opts ...connect
 		VaultBrowseServiceDescribeVaultProcedure,
 		svc.DescribeVault,
 		connect.WithSchema(vaultBrowseServiceMethods.ByName("DescribeVault")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	vaultBrowseServiceListNodesHandler := connect.NewUnaryHandler(
 		VaultBrowseServiceListNodesProcedure,
 		svc.ListNodes,
 		connect.WithSchema(vaultBrowseServiceMethods.ByName("ListNodes")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	vaultBrowseServiceGetNodeHandler := connect.NewUnaryHandler(
 		VaultBrowseServiceGetNodeProcedure,
 		svc.GetNode,
 		connect.WithSchema(vaultBrowseServiceMethods.ByName("GetNode")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	vaultBrowseServiceGetRecordHandler := connect.NewUnaryHandler(
 		VaultBrowseServiceGetRecordProcedure,
 		svc.GetRecord,
 		connect.WithSchema(vaultBrowseServiceMethods.ByName("GetRecord")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	vaultBrowseServiceListSharedWithMeHandler := connect.NewUnaryHandler(
 		VaultBrowseServiceListSharedWithMeProcedure,
 		svc.ListSharedWithMe,
 		connect.WithSchema(vaultBrowseServiceMethods.ByName("ListSharedWithMe")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	vaultBrowseServiceSetNodeStarredHandler := connect.NewUnaryHandler(
 		VaultBrowseServiceSetNodeStarredProcedure,
 		svc.SetNodeStarred,
 		connect.WithSchema(vaultBrowseServiceMethods.ByName("SetNodeStarred")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	vaultBrowseServiceListStarredNodesHandler := connect.NewUnaryHandler(
 		VaultBrowseServiceListStarredNodesProcedure,
 		svc.ListStarredNodes,
 		connect.WithSchema(vaultBrowseServiceMethods.ByName("ListStarredNodes")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	vaultBrowseServiceCreateFolderHandler := connect.NewUnaryHandler(
@@ -378,6 +394,7 @@ func NewVaultBrowseServiceHandler(svc VaultBrowseServiceHandler, opts ...connect
 		VaultBrowseServiceMoveNodeProcedure,
 		svc.MoveNode,
 		connect.WithSchema(vaultBrowseServiceMethods.ByName("MoveNode")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	vaultBrowseServiceRenameNodeHandler := connect.NewUnaryHandler(
@@ -408,6 +425,7 @@ func NewVaultBrowseServiceHandler(svc VaultBrowseServiceHandler, opts ...connect
 		VaultBrowseServiceListGrantsProcedure,
 		svc.ListGrants,
 		connect.WithSchema(vaultBrowseServiceMethods.ByName("ListGrants")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	vaultBrowseServiceSetDefaultFolderHandler := connect.NewUnaryHandler(

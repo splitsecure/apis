@@ -90,12 +90,14 @@ func NewConvenienceStoreServiceClient(httpClient connect.HTTPClient, baseURL str
 			httpClient,
 			baseURL+ConvenienceStoreServiceGetSAML2ResourcesProcedure,
 			connect.WithSchema(convenienceStoreServiceMethods.ByName("GetSAML2Resources")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 		getProposalResource: connect.NewClient[v1.GetProposalResourceRequest, v1.GetProposalResourceResponse](
 			httpClient,
 			baseURL+ConvenienceStoreServiceGetProposalResourceProcedure,
 			connect.WithSchema(convenienceStoreServiceMethods.ByName("GetProposalResource")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 		generateCreateSAML2IdentityProviderProposal: connect.NewClient[v1.GenerateCreateSAML2IdentityProviderProposalRequest, v1.GenerateCreateSAML2IdentityProviderProposalResponse](
@@ -201,12 +203,14 @@ func NewConvenienceStoreServiceHandler(svc ConvenienceStoreServiceHandler, opts 
 		ConvenienceStoreServiceGetSAML2ResourcesProcedure,
 		svc.GetSAML2Resources,
 		connect.WithSchema(convenienceStoreServiceMethods.ByName("GetSAML2Resources")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	convenienceStoreServiceGetProposalResourceHandler := connect.NewUnaryHandler(
 		ConvenienceStoreServiceGetProposalResourceProcedure,
 		svc.GetProposalResource,
 		connect.WithSchema(convenienceStoreServiceMethods.ByName("GetProposalResource")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	convenienceStoreServiceGenerateCreateSAML2IdentityProviderProposalHandler := connect.NewUnaryHandler(

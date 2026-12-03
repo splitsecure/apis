@@ -24,12 +24,12 @@ var File_splitsecure_vaultcatalog_v1_vaultcatalog_service_proto protoreflect.Fil
 
 const file_splitsecure_vaultcatalog_v1_vaultcatalog_service_proto_rawDesc = "" +
 	"\n" +
-	"6splitsecure/vaultcatalog/v1/vaultcatalog_service.proto\x12\x1bsplitsecure.vaultcatalog.v1\x1a5splitsecure/vaultcatalog/v1/list_shared_with_me.proto\x1a4splitsecure/vaultcatalog/v1/list_starred_nodes.proto\x1a-splitsecure/vaultcatalog/v1/list_vaults.proto2\x86\x03\n" +
-	"\x13VaultCatalogService\x12m\n" +
+	"6splitsecure/vaultcatalog/v1/vaultcatalog_service.proto\x12\x1bsplitsecure.vaultcatalog.v1\x1a5splitsecure/vaultcatalog/v1/list_shared_with_me.proto\x1a4splitsecure/vaultcatalog/v1/list_starred_nodes.proto\x1a-splitsecure/vaultcatalog/v1/list_vaults.proto2\x97\x03\n" +
+	"\x13VaultCatalogService\x12r\n" +
 	"\n" +
-	"ListVaults\x12..splitsecure.vaultcatalog.v1.ListVaultsRequest\x1a/.splitsecure.vaultcatalog.v1.ListVaultsResponse\x12\x7f\n" +
-	"\x10ListSharedWithMe\x124.splitsecure.vaultcatalog.v1.ListSharedWithMeRequest\x1a5.splitsecure.vaultcatalog.v1.ListSharedWithMeResponse\x12\x7f\n" +
-	"\x10ListStarredNodes\x124.splitsecure.vaultcatalog.v1.ListStarredNodesRequest\x1a5.splitsecure.vaultcatalog.v1.ListStarredNodesResponseB\x9e\x02\n" +
+	"ListVaults\x12..splitsecure.vaultcatalog.v1.ListVaultsRequest\x1a/.splitsecure.vaultcatalog.v1.ListVaultsResponse\"\x03\x90\x02\x02\x12\x84\x01\n" +
+	"\x10ListSharedWithMe\x124.splitsecure.vaultcatalog.v1.ListSharedWithMeRequest\x1a5.splitsecure.vaultcatalog.v1.ListSharedWithMeResponse\"\x03\x90\x02\x02\x12\x84\x01\n" +
+	"\x10ListStarredNodes\x124.splitsecure.vaultcatalog.v1.ListStarredNodesRequest\x1a5.splitsecure.vaultcatalog.v1.ListStarredNodesResponse\"\x03\x90\x02\x02B\x9e\x02\n" +
 	"\x1fcom.splitsecure.vaultcatalog.v1B\x18VaultcatalogServiceProtoP\x01ZSgithub.com/splitsecure/apis/gen/go/proto/splitsecure/vaultcatalog/v1;vaultcatalogv1\xa2\x02\x03SVX\xaa\x02\x1bSplitsecure.Vaultcatalog.V1\xca\x02\x1bSplitsecure\\Vaultcatalog\\V1\xe2\x02'Splitsecure\\Vaultcatalog\\V1\\GPBMetadata\xea\x02\x1dSplitsecure::Vaultcatalog::V1b\x06proto3"
 
 var file_splitsecure_vaultcatalog_v1_vaultcatalog_service_proto_goTypes = []any{

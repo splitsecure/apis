@@ -33,5 +33,7 @@ service EnclaveRoundtripService {
   // GetProposalForRequest resolves a Send request_id to the proposal
   // id of the proposal that was auto-published from the enclave's
   // reply. The response is empty until the enclave has replied.
-  rpc GetProposalForRequest(GetProposalForRequestRequest) returns (GetProposalForRequestResponse);
+  rpc GetProposalForRequest(GetProposalForRequestRequest) returns (GetProposalForRequestResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 }

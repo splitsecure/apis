@@ -12,9 +12,15 @@ import "splitsecure/vaultcatalog/v1/list_vaults.proto";
 //
 // Authentication and NotFound work as in VaultBrowseService.
 service VaultCatalogService {
-  rpc ListVaults(ListVaultsRequest) returns (ListVaultsResponse);
+  rpc ListVaults(ListVaultsRequest) returns (ListVaultsResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 
-  rpc ListSharedWithMe(ListSharedWithMeRequest) returns (ListSharedWithMeResponse);
+  rpc ListSharedWithMe(ListSharedWithMeRequest) returns (ListSharedWithMeResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 
-  rpc ListStarredNodes(ListStarredNodesRequest) returns (ListStarredNodesResponse);
+  rpc ListStarredNodes(ListStarredNodesRequest) returns (ListStarredNodesResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 }

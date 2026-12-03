@@ -80,6 +80,7 @@ func NewProposalsServiceClient(httpClient connect.HTTPClient, baseURL string, op
 			httpClient,
 			baseURL+ProposalsServiceGetProposalProcedure,
 			connect.WithSchema(proposalsServiceMethods.ByName("GetProposal")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 	}
@@ -142,6 +143,7 @@ func NewProposalsServiceHandler(svc ProposalsServiceHandler, opts ...connect.Han
 		ProposalsServiceGetProposalProcedure,
 		svc.GetProposal,
 		connect.WithSchema(proposalsServiceMethods.ByName("GetProposal")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	return "/splitsecure.proposals.v1.ProposalsService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

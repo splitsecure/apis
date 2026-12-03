@@ -18,11 +18,15 @@ service ConvenienceStoreService {
   // GetSAML2Resources is a batch point-lookup keyed by resource URIs.
   // The response map omits keys that were not found or that the caller
   // is not authorized to read.
-  rpc GetSAML2Resources(GetSAML2ResourcesRequest) returns (GetSAML2ResourcesResponse) {}
+  rpc GetSAML2Resources(GetSAML2ResourcesRequest) returns (GetSAML2ResourcesResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 
   // GetProposalResource resolves a proposal id to the resource URI the
   // proposal minted. Empty until execution lands; poll.
-  rpc GetProposalResource(GetProposalResourceRequest) returns (GetProposalResourceResponse) {}
+  rpc GetProposalResource(GetProposalResourceRequest) returns (GetProposalResourceResponse) {
+    option idempotency_level = IDEMPOTENT;
+  }
 
   // Generate* RPCs assemble the InvokeRequest payload that the caller
   // then submits to EnclaveRoundtripService.Send. The server stamps

@@ -122,24 +122,28 @@ func NewOrgServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...
 			httpClient,
 			baseURL+OrgServiceGetOrganizationProcedure,
 			connect.WithSchema(orgServiceMethods.ByName("GetOrganization")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 		listMembers: connect.NewClient[v1.ListMembersRequest, v1.ListMembersResponse](
 			httpClient,
 			baseURL+OrgServiceListMembersProcedure,
 			connect.WithSchema(orgServiceMethods.ByName("ListMembers")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 		getServiceAccounts: connect.NewClient[v1.GetServiceAccountsRequest, v1.GetServiceAccountsResponse](
 			httpClient,
 			baseURL+OrgServiceGetServiceAccountsProcedure,
 			connect.WithSchema(orgServiceMethods.ByName("GetServiceAccounts")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 		getMembersByEmail: connect.NewClient[v1.GetMembersByEmailRequest, v1.GetMembersByEmailResponse](
 			httpClient,
 			baseURL+OrgServiceGetMembersByEmailProcedure,
 			connect.WithSchema(orgServiceMethods.ByName("GetMembersByEmail")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 		createGroup: connect.NewClient[v1.CreateGroupRequest, v1.CreateGroupResponse](
@@ -152,12 +156,14 @@ func NewOrgServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...
 			httpClient,
 			baseURL+OrgServiceGetGroupProcedure,
 			connect.WithSchema(orgServiceMethods.ByName("GetGroup")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 		listGroups: connect.NewClient[v1.ListGroupsRequest, v1.ListGroupsResponse](
 			httpClient,
 			baseURL+OrgServiceListGroupsProcedure,
 			connect.WithSchema(orgServiceMethods.ByName("ListGroups")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 		updateGroup: connect.NewClient[v1.UpdateGroupRequest, v1.UpdateGroupResponse](
@@ -188,6 +194,7 @@ func NewOrgServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...
 			httpClient,
 			baseURL+OrgServiceListGroupMembersProcedure,
 			connect.WithSchema(orgServiceMethods.ByName("ListGroupMembers")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 		putGrant: connect.NewClient[v1.PutGrantRequest, v1.PutGrantResponse](
@@ -200,6 +207,7 @@ func NewOrgServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...
 			httpClient,
 			baseURL+OrgServiceGetGrantProcedure,
 			connect.WithSchema(orgServiceMethods.ByName("GetGrant")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 		deleteGrant: connect.NewClient[v1.DeleteGrantRequest, v1.DeleteGrantResponse](
@@ -212,6 +220,7 @@ func NewOrgServiceClient(httpClient connect.HTTPClient, baseURL string, opts ...
 			httpClient,
 			baseURL+OrgServiceListGrantsByResourceProcedure,
 			connect.WithSchema(orgServiceMethods.ByName("ListGrantsByResource")),
+			connect.WithIdempotency(connect.IdempotencyIdempotent),
 			connect.WithClientOptions(opts...),
 		),
 	}
@@ -361,24 +370,28 @@ func NewOrgServiceHandler(svc OrgServiceHandler, opts ...connect.HandlerOption) 
 		OrgServiceGetOrganizationProcedure,
 		svc.GetOrganization,
 		connect.WithSchema(orgServiceMethods.ByName("GetOrganization")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	orgServiceListMembersHandler := connect.NewUnaryHandler(
 		OrgServiceListMembersProcedure,
 		svc.ListMembers,
 		connect.WithSchema(orgServiceMethods.ByName("ListMembers")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	orgServiceGetServiceAccountsHandler := connect.NewUnaryHandler(
 		OrgServiceGetServiceAccountsProcedure,
 		svc.GetServiceAccounts,
 		connect.WithSchema(orgServiceMethods.ByName("GetServiceAccounts")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	orgServiceGetMembersByEmailHandler := connect.NewUnaryHandler(
 		OrgServiceGetMembersByEmailProcedure,
 		svc.GetMembersByEmail,
 		connect.WithSchema(orgServiceMethods.ByName("GetMembersByEmail")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	orgServiceCreateGroupHandler := connect.NewUnaryHandler(
@@ -391,12 +404,14 @@ func NewOrgServiceHandler(svc OrgServiceHandler, opts ...connect.HandlerOption) 
 		OrgServiceGetGroupProcedure,
 		svc.GetGroup,
 		connect.WithSchema(orgServiceMethods.ByName("GetGroup")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	orgServiceListGroupsHandler := connect.NewUnaryHandler(
 		OrgServiceListGroupsProcedure,
 		svc.ListGroups,
 		connect.WithSchema(orgServiceMethods.ByName("ListGroups")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	orgServiceUpdateGroupHandler := connect.NewUnaryHandler(
@@ -427,6 +442,7 @@ func NewOrgServiceHandler(svc OrgServiceHandler, opts ...connect.HandlerOption) 
 		OrgServiceListGroupMembersProcedure,
 		svc.ListGroupMembers,
 		connect.WithSchema(orgServiceMethods.ByName("ListGroupMembers")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	orgServicePutGrantHandler := connect.NewUnaryHandler(
@@ -439,6 +455,7 @@ func NewOrgServiceHandler(svc OrgServiceHandler, opts ...connect.HandlerOption) 
 		OrgServiceGetGrantProcedure,
 		svc.GetGrant,
 		connect.WithSchema(orgServiceMethods.ByName("GetGrant")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	orgServiceDeleteGrantHandler := connect.NewUnaryHandler(
@@ -451,6 +468,7 @@ func NewOrgServiceHandler(svc OrgServiceHandler, opts ...connect.HandlerOption) 
 		OrgServiceListGrantsByResourceProcedure,
 		svc.ListGrantsByResource,
 		connect.WithSchema(orgServiceMethods.ByName("ListGrantsByResource")),
+		connect.WithIdempotency(connect.IdempotencyIdempotent),
 		connect.WithHandlerOptions(opts...),
 	)
 	return "/splitsecure.orgsvc.v1.OrgService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
