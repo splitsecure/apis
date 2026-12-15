@@ -9,12 +9,10 @@ import { enumDesc, fileDesc } from "@bufbuild/protobuf/codegenv2";
  * Describes the file splitsecure/orgsvc/v1/group_source.proto.
  */
 export const file_splitsecure_orgsvc_v1_group_source: GenFile = /*@__PURE__*/
-  fileDesc("CihzcGxpdHNlY3VyZS9vcmdzdmMvdjEvZ3JvdXBfc291cmNlLnByb3RvEhVzcGxpdHNlY3VyZS5vcmdzdmMudjEqcwoLR3JvdXBTb3VyY2USHAoYR1JPVVBfU09VUkNFX1VOU1BFQ0lGSUVEEAASFgoSR1JPVVBfU09VUkNFX0xPQ0FMEAESFQoRR1JPVVBfU09VUkNFX1NDSU0QAhIXChNHUk9VUF9TT1VSQ0VfU1lTVEVNEANC7AEKGWNvbS5zcGxpdHNlY3VyZS5vcmdzdmMudjFCEEdyb3VwU291cmNlUHJvdG9QAVpHZ2l0aHViLmNvbS9zcGxpdHNlY3VyZS9hcGlzL2dlbi9nby9wcm90by9zcGxpdHNlY3VyZS9vcmdzdmMvdjE7b3Jnc3ZjdjGiAgNTT1iqAhVTcGxpdHNlY3VyZS5PcmdzdmMuVjHKAhVTcGxpdHNlY3VyZVxPcmdzdmNcVjHiAiFTcGxpdHNlY3VyZVxPcmdzdmNcVjFcR1BCTWV0YWRhdGHqAhdTcGxpdHNlY3VyZTo6T3Jnc3ZjOjpWMWIGcHJvdG8z");
+  fileDesc("CihzcGxpdHNlY3VyZS9vcmdzdmMvdjEvZ3JvdXBfc291cmNlLnByb3RvEhVzcGxpdHNlY3VyZS5vcmdzdmMudjEqdwoLR3JvdXBTb3VyY2USHAoYR1JPVVBfU09VUkNFX1VOU1BFQ0lGSUVEEAASFgoSR1JPVVBfU09VUkNFX0xPQ0FMEAESFQoRR1JPVVBfU09VUkNFX1NDSU0QAhIbChNHUk9VUF9TT1VSQ0VfU1lTVEVNEAMaAggBQuwBChljb20uc3BsaXRzZWN1cmUub3Jnc3ZjLnYxQhBHcm91cFNvdXJjZVByb3RvUAFaR2dpdGh1Yi5jb20vc3BsaXRzZWN1cmUvYXBpcy9nZW4vZ28vcHJvdG8vc3BsaXRzZWN1cmUvb3Jnc3ZjL3YxO29yZ3N2Y3YxogIDU09YqgIVU3BsaXRzZWN1cmUuT3Jnc3ZjLlYxygIVU3BsaXRzZWN1cmVcT3Jnc3ZjXFYx4gIhU3BsaXRzZWN1cmVcT3Jnc3ZjXFYxXEdQQk1ldGFkYXRh6gIXU3BsaXRzZWN1cmU6Ok9yZ3N2Yzo6VjFiBnByb3RvMw");
 
 /**
  * GroupSource is how a group is managed.
- *
- * SYSTEM is the per-org "Everyone" group minted at org creation.
  *
  * @generated from enum splitsecure.orgsvc.v1.GroupSource
  */
@@ -35,7 +33,12 @@ export enum GroupSource {
   SCIM = 2,
 
   /**
-   * @generated from enum value: GROUP_SOURCE_SYSTEM = 3;
+   * Deprecated: orgs have no system groups. Never returned, and refused as a
+   * source to create a group with. Grant to the org's own S2R to reach every
+   * active member.
+   *
+   * @generated from enum value: GROUP_SOURCE_SYSTEM = 3 [deprecated = true];
+   * @deprecated
    */
   SYSTEM = 3,
 }

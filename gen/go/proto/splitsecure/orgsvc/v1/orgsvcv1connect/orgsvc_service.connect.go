@@ -83,12 +83,8 @@ type OrgServiceClient interface {
 	// Resolve emails to Member records (users and service accounts) so callers
 	// reference principals by the console email instead of a raw s2r.
 	GetMembersByEmail(context.Context, *connect.Request[v1.GetMembersByEmailRequest]) (*connect.Response[v1.GetMembersByEmailResponse], error)
-	// Groups. Reads are open to any org member. ListGroups omits system
-	// groups; the org's "Everyone" group is exposed as
-	// Organization.everyone_group_s2r, and ListGroupMembers rejects it
-	// (its membership is the org membership). Mutations require the org
-	// owner or admin role and are rejected for SCIM- and system-managed
-	// groups.
+	// Groups. Reads are open to any org member. Mutations require the org
+	// owner or admin role and are rejected for SCIM-managed groups.
 	CreateGroup(context.Context, *connect.Request[v1.CreateGroupRequest]) (*connect.Response[v1.CreateGroupResponse], error)
 	GetGroup(context.Context, *connect.Request[v1.GetGroupRequest]) (*connect.Response[v1.GetGroupResponse], error)
 	ListGroups(context.Context, *connect.Request[v1.ListGroupsRequest]) (*connect.Response[v1.ListGroupsResponse], error)
@@ -98,7 +94,8 @@ type OrgServiceClient interface {
 	RemoveGroupMember(context.Context, *connect.Request[v1.RemoveGroupMemberRequest]) (*connect.Response[v1.RemoveGroupMemberResponse], error)
 	ListGroupMembers(context.Context, *connect.Request[v1.ListGroupMembersRequest]) (*connect.Response[v1.ListGroupMembersResponse], error)
 	// Per-resource grants: (resource, grantee) -> tier, where the grantee
-	// is a user, service account, or group S2R. PutGrant is an upsert.
+	// is a user, service account, or group S2R, or the org's own S2R, which
+	// reaches every active member. PutGrant is an upsert.
 	// Mutations require the caller to hold the edit tier on the resource
 	// (org owners and admins hold it implicitly).
 	PutGrant(context.Context, *connect.Request[v1.PutGrantRequest]) (*connect.Response[v1.PutGrantResponse], error)
@@ -335,12 +332,8 @@ type OrgServiceHandler interface {
 	// Resolve emails to Member records (users and service accounts) so callers
 	// reference principals by the console email instead of a raw s2r.
 	GetMembersByEmail(context.Context, *connect.Request[v1.GetMembersByEmailRequest]) (*connect.Response[v1.GetMembersByEmailResponse], error)
-	// Groups. Reads are open to any org member. ListGroups omits system
-	// groups; the org's "Everyone" group is exposed as
-	// Organization.everyone_group_s2r, and ListGroupMembers rejects it
-	// (its membership is the org membership). Mutations require the org
-	// owner or admin role and are rejected for SCIM- and system-managed
-	// groups.
+	// Groups. Reads are open to any org member. Mutations require the org
+	// owner or admin role and are rejected for SCIM-managed groups.
 	CreateGroup(context.Context, *connect.Request[v1.CreateGroupRequest]) (*connect.Response[v1.CreateGroupResponse], error)
 	GetGroup(context.Context, *connect.Request[v1.GetGroupRequest]) (*connect.Response[v1.GetGroupResponse], error)
 	ListGroups(context.Context, *connect.Request[v1.ListGroupsRequest]) (*connect.Response[v1.ListGroupsResponse], error)
@@ -350,7 +343,8 @@ type OrgServiceHandler interface {
 	RemoveGroupMember(context.Context, *connect.Request[v1.RemoveGroupMemberRequest]) (*connect.Response[v1.RemoveGroupMemberResponse], error)
 	ListGroupMembers(context.Context, *connect.Request[v1.ListGroupMembersRequest]) (*connect.Response[v1.ListGroupMembersResponse], error)
 	// Per-resource grants: (resource, grantee) -> tier, where the grantee
-	// is a user, service account, or group S2R. PutGrant is an upsert.
+	// is a user, service account, or group S2R, or the org's own S2R, which
+	// reaches every active member. PutGrant is an upsert.
 	// Mutations require the caller to hold the edit tier on the resource
 	// (org owners and admins hold it implicitly).
 	PutGrant(context.Context, *connect.Request[v1.PutGrantRequest]) (*connect.Response[v1.PutGrantResponse], error)

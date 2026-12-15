@@ -22,15 +22,18 @@ const (
 )
 
 // GroupSource is how a group is managed.
-//
-// SYSTEM is the per-org "Everyone" group minted at org creation.
 type GroupSource int32
 
 const (
 	GroupSource_GROUP_SOURCE_UNSPECIFIED GroupSource = 0
 	GroupSource_GROUP_SOURCE_LOCAL       GroupSource = 1
 	GroupSource_GROUP_SOURCE_SCIM        GroupSource = 2
-	GroupSource_GROUP_SOURCE_SYSTEM      GroupSource = 3
+	// Deprecated: orgs have no system groups. Never returned, and refused as a
+	// source to create a group with. Grant to the org's own S2R to reach every
+	// active member.
+	//
+	// Deprecated: Marked as deprecated in splitsecure/orgsvc/v1/group_source.proto.
+	GroupSource_GROUP_SOURCE_SYSTEM GroupSource = 3
 )
 
 // Enum value maps for GroupSource.
@@ -80,12 +83,12 @@ var File_splitsecure_orgsvc_v1_group_source_proto protoreflect.FileDescriptor
 
 const file_splitsecure_orgsvc_v1_group_source_proto_rawDesc = "" +
 	"\n" +
-	"(splitsecure/orgsvc/v1/group_source.proto\x12\x15splitsecure.orgsvc.v1*s\n" +
+	"(splitsecure/orgsvc/v1/group_source.proto\x12\x15splitsecure.orgsvc.v1*w\n" +
 	"\vGroupSource\x12\x1c\n" +
 	"\x18GROUP_SOURCE_UNSPECIFIED\x10\x00\x12\x16\n" +
 	"\x12GROUP_SOURCE_LOCAL\x10\x01\x12\x15\n" +
-	"\x11GROUP_SOURCE_SCIM\x10\x02\x12\x17\n" +
-	"\x13GROUP_SOURCE_SYSTEM\x10\x03B\xec\x01\n" +
+	"\x11GROUP_SOURCE_SCIM\x10\x02\x12\x1b\n" +
+	"\x13GROUP_SOURCE_SYSTEM\x10\x03\x1a\x02\b\x01B\xec\x01\n" +
 	"\x19com.splitsecure.orgsvc.v1B\x10GroupSourceProtoP\x01ZGgithub.com/splitsecure/apis/gen/go/proto/splitsecure/orgsvc/v1;orgsvcv1\xa2\x02\x03SOX\xaa\x02\x15Splitsecure.Orgsvc.V1\xca\x02\x15Splitsecure\\Orgsvc\\V1\xe2\x02!Splitsecure\\Orgsvc\\V1\\GPBMetadata\xea\x02\x17Splitsecure::Orgsvc::V1b\x06proto3"
 
 var (

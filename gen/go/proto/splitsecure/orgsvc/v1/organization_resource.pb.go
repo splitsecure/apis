@@ -92,9 +92,11 @@ type Organization struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
 	Id    string                 `protobuf:"bytes,1,opt,name=id,proto3" json:"id,omitempty"`
 	Name  string                 `protobuf:"bytes,2,opt,name=name,proto3" json:"name,omitempty"`
-	// S2R of the org's system "Everyone" group, minted at org creation.
-	// Every active org member is implicitly included. ListGroups does not
-	// return system groups; this field is the way to obtain it.
+	// Deprecated: the org's own S2R, the same value as id. A grant whose
+	// grantee is the org's S2R reaches every active member. Kept filled for
+	// released apps that read the Everyone grantee here.
+	//
+	// Deprecated: Marked as deprecated in splitsecure/orgsvc/v1/organization_resource.proto.
 	EveryoneGroupS2R string             `protobuf:"bytes,6,opt,name=everyone_group_s2r,json=everyoneGroupS2r,proto3" json:"everyone_group_s2r,omitempty"`
 	State            Organization_State `protobuf:"varint,5,opt,name=state,proto3,enum=splitsecure.orgsvc.v1.Organization_State" json:"state,omitempty"`
 	// Why the org left STATE_ACTIVE. UNSPECIFIED on an active org.
@@ -151,6 +153,7 @@ func (x *Organization) GetName() string {
 	return ""
 }
 
+// Deprecated: Marked as deprecated in splitsecure/orgsvc/v1/organization_resource.proto.
 func (x *Organization) GetEveryoneGroupS2R() string {
 	if x != nil {
 		return x.EveryoneGroupS2R
@@ -190,11 +193,11 @@ var File_splitsecure_orgsvc_v1_organization_resource_proto protoreflect.FileDesc
 
 const file_splitsecure_orgsvc_v1_organization_resource_proto_rawDesc = "" +
 	"\n" +
-	"1splitsecure/orgsvc/v1/organization_resource.proto\x12\x15splitsecure.orgsvc.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a/splitsecure/orgsvc/v1/deactivation_reason.proto\"\xe7\x04\n" +
+	"1splitsecure/orgsvc/v1/organization_resource.proto\x12\x15splitsecure.orgsvc.v1\x1a\x1fgoogle/protobuf/timestamp.proto\x1a/splitsecure/orgsvc/v1/deactivation_reason.proto\"\xeb\x04\n" +
 	"\fOrganization\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x12\n" +
-	"\x04name\x18\x02 \x01(\tR\x04name\x12,\n" +
-	"\x12everyone_group_s2r\x18\x06 \x01(\tR\x10everyoneGroupS2r\x12?\n" +
+	"\x04name\x18\x02 \x01(\tR\x04name\x120\n" +
+	"\x12everyone_group_s2r\x18\x06 \x01(\tB\x02\x18\x01R\x10everyoneGroupS2r\x12?\n" +
 	"\x05state\x18\x05 \x01(\x0e2).splitsecure.orgsvc.v1.Organization.StateR\x05state\x12Z\n" +
 	"\x13deactivation_reason\x18\b \x01(\x0e2).splitsecure.orgsvc.v1.DeactivationReasonR\x12deactivationReason\x12N\n" +
 	"\x15scheduled_deletion_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\x13scheduledDeletionAt\x12R\n" +

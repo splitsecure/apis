@@ -17,8 +17,8 @@ export const file_splitsecure_orgsvc_v1_grant: GenFile = /*@__PURE__*/
   fileDesc("CiFzcGxpdHNlY3VyZS9vcmdzdmMvdjEvZ3JhbnQucHJvdG8SFXNwbGl0c2VjdXJlLm9yZ3N2Yy52MSLhAQoFR3JhbnQSDwoHb3JnX3MychgBIAEoCRIUCgxyZXNvdXJjZV9zMnIYAiABKAkSEwoLZ3JhbnRlZV9zMnIYAyABKAkSKAoEdGllchgEIAEoDjIaLnNwbGl0c2VjdXJlLmF1dGh6LnYxLlRpZXISEgoKZ3JhbnRlZF9ieRgFIAEoCRIuCgpjcmVhdGVkX2F0GAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIuCgp1cGRhdGVkX2F0GAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcELmAQoZY29tLnNwbGl0c2VjdXJlLm9yZ3N2Yy52MUIKR3JhbnRQcm90b1ABWkdnaXRodWIuY29tL3NwbGl0c2VjdXJlL2FwaXMvZ2VuL2dvL3Byb3RvL3NwbGl0c2VjdXJlL29yZ3N2Yy92MTtvcmdzdmN2MaICA1NPWKoCFVNwbGl0c2VjdXJlLk9yZ3N2Yy5WMcoCFVNwbGl0c2VjdXJlXE9yZ3N2Y1xWMeICIVNwbGl0c2VjdXJlXE9yZ3N2Y1xWMVxHUEJNZXRhZGF0YeoCF1NwbGl0c2VjdXJlOjpPcmdzdmM6OlYxYgZwcm90bzM", [file_google_protobuf_timestamp, file_splitsecure_authz_v1_tier]);
 
 /**
- * Grant authorizes a principal or group to act on a single resource
- * at a given tier.
+ * Grant authorizes a principal, a group or every active member of the org
+ * to act on a single resource at a given tier.
  *
  * @generated from message splitsecure.orgsvc.v1.Grant
  */

@@ -23,8 +23,8 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-// Grant authorizes a principal or group to act on a single resource
-// at a given tier.
+// Grant authorizes a principal, a group or every active member of the org
+// to act on a single resource at a given tier.
 type Grant struct {
 	state       protoimpl.MessageState `protogen:"open.v1"`
 	OrgS2R      string                 `protobuf:"bytes,1,opt,name=org_s2r,json=orgS2r,proto3" json:"org_s2r,omitempty"`
