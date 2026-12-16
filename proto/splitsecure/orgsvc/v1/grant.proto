@@ -5,8 +5,8 @@ package splitsecure.orgsvc.v1;
 import "google/protobuf/timestamp.proto";
 import "splitsecure/authz/v1/tier.proto";
 
-// Grant authorizes a principal or group to act on a single resource
-// at a given tier.
+// Grant authorizes a principal, a group or every active member of the org
+// to act on a single resource at a given tier.
 message Grant {
   string org_s2r = 1;
   string resource_s2r = 2;

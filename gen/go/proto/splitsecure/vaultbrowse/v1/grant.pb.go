@@ -29,7 +29,8 @@ const (
 type Grant struct {
 	state  protoimpl.MessageState `protogen:"open.v1"`
 	NodeId string                 `protobuf:"bytes,1,opt,name=node_id,json=nodeId,proto3" json:"node_id,omitempty"`
-	// A subject within idp_id.
+	// A subject within idp_id. A grant to the org itself is the org's full
+	// S2R under the directory, the value PutGrants and DeleteGrant take back.
 	GranteeId string  `protobuf:"bytes,2,opt,name=grantee_id,json=granteeId,proto3" json:"grantee_id,omitempty"`
 	Tier      v1.Tier `protobuf:"varint,3,opt,name=tier,proto3,enum=splitsecure.authz.v1.Tier" json:"tier,omitempty"`
 	// Id of the principal who made the grant. For audit display only.

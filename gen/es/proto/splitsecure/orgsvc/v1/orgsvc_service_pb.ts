@@ -90,12 +90,8 @@ export const OrgService: GenService<{
     output: typeof GetMembersByEmailResponseSchema;
   },
   /**
-   * Groups. Reads are open to any org member. ListGroups omits system
-   * groups; the org's "Everyone" group is exposed as
-   * Organization.everyone_group_s2r, and ListGroupMembers rejects it
-   * (its membership is the org membership). Mutations require the org
-   * owner or admin role and are rejected for SCIM- and system-managed
-   * groups.
+   * Groups. Reads are open to any org member. Mutations require the org
+   * owner or admin role and are rejected for SCIM-managed groups.
    *
    * @generated from rpc splitsecure.orgsvc.v1.OrgService.CreateGroup
    */
@@ -162,7 +158,8 @@ export const OrgService: GenService<{
   },
   /**
    * Per-resource grants: (resource, grantee) -> tier, where the grantee
-   * is a user, service account, or group S2R. PutGrant is an upsert.
+   * is a user, service account, or group S2R, or the org's own S2R, which
+   * reaches every active member. PutGrant is an upsert.
    * Mutations require the caller to hold the edit tier on the resource
    * (org owners and admins hold it implicitly).
    *
