@@ -30,7 +30,8 @@ export type Grant = Message<"splitsecure.vaultbrowse.v1.Grant"> & {
   nodeId: string;
 
   /**
-   * A subject within idp_id.
+   * A subject within idp_id. A grant to the org itself is the org's full
+   * S2R under the directory, the value PutGrants and DeleteGrant take back.
    *
    * @generated from field: string grantee_id = 2;
    */
